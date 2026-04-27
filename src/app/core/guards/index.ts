@@ -1,0 +1,3 @@
+/**
+ * Core guards barrel file.
+ */

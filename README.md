@@ -1,59 +1,76 @@
-# RickTest
+# Rick & Morty Character App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.8.
+Aplicación Angular para listar personajes de Rick & Morty, enfocada en el rendimiento, la mantenibilidad y las mejores prácticas.
 
-## Development server
+## 🚀 Tecnologías y Estándares
 
-To start a local development server, run:
+- **Angular v21**: Utilizando componentes Standalone.
+- **Angular Signals**: Gestión de estado reactiva y eficiente, eliminando la necesidad de `AsyncPipe` en la mayoría de las vistas.
+- **Tailwind CSS**: Diseño minimalista y responsivo basado en utilidades.
+- **DDD (Domain-Driven Design)**: Estructura orientada al dominio para separar la lógica de negocio de la infraestructura.
+- **Arquitectura Basada en Features**: Organización de código por funcionalidades para facilitar la escalabilidad.
+
+## 📁 Estructura del Proyecto
+
+El código se organiza siguiendo principios de arquitectura limpia dentro de `src/app/features/characters`:
+
+### 1. Domain (`/domain`)
+
+Contiene la lógica central y las reglas de negocio, independiente de cualquier framework o API externa.
+
+- **Models**: Interfaces y tipos que definen los datos (ej: `Character`).
+- **Ports**: Interfaces abstractas (Repositorios) que definen el contrato de datos.
+
+### 2. Application (`/application`)
+
+Casos de uso y gestión de estado local.
+
+- **Services**: Servicios que orquestan la lógica y exponen el estado mediante **Signals** (ej: `CharacterListService`).
+
+### 3. Infrastructure (`/infrastructure`)
+
+Implementaciones técnicas de los puertos del dominio.
+
+- **Repositories**: Clases que realizan las peticiones HTTP reales a la API y manejan la caché/errores.
+
+### 4. Components (`/components`)
+
+Componentes de página o contenedores de "pantalla completa" (Smart Components).
+
+### 5. Shared UI (`/shared/ui`)
+
+Componentes de presentación reutilizables dentro de la funcionalidad (Dumb Components, ej: `CharacterCard`).
+
+## 🛠️ Comandos Útiles
+
+### Servidor de Desarrollo
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Navega a `http://localhost:4200/`.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+### Construcción (Build)
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### Tests Unitarios
 
 ```bash
 ng test
 ```
 
-## Running end-to-end tests
+Se han implementado pruebas unitarias utilizando Jasmine y Karma:
 
-For end-to-end (e2e) testing, run:
+- **Application Services**: Pruebas de lógica de estado, manejo de errores.
+- **Components**: Pruebas de renderizado, agrupamiento (computed signals) y respuestas a eventos de usuario.
+- **Mocks**: Uso de `jasmine.SpyObj` para aislar las pruebas de dependencias externas.
 
-```bash
-ng e2e
-```
+## ✒️ Notas de Implementación
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- Se prioriza la **Detección de Cambios OnPush** para optimizar el rendimiento.
+- El manejo de errores es centralizado en la capa de infraestructura.
+- La persistencia y caché de peticiones se maneja mediante RxJS en la capa de infraestructura, mientras que la vista consume señales puras.

@@ -1,0 +1,19 @@
+<article class="bg-slate-900/50 border border-slate-800 rounded-xl p-4 flex justify-between items-center hover:bg-slate-800 hover:border-slate-700 transition-colors cursor-pointer" [attr.aria-label]="'Personaje: ' + character().name">
+  <h3 class="font-bold text-slate-200 truncate pr-4" [title]="character().name">{{ character().name }}</h3>
+  <span
+    class="shrink-0 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider border"
+    [class.bg-emerald-500/10]="character().status === 'Alive'"
+    [class.text-emerald-400]="character().status === 'Alive'"
+    [class.border-emerald-500/20]="character().status === 'Alive'"
+    
+    [class.bg-rose-500/10]="character().status === 'Dead'"
+    [class.text-rose-400]="character().status === 'Dead'"
+    [class.border-rose-500/20]="character().status === 'Dead'"
+    
+    [class.bg-slate-500/10]="character().status === 'unknown'"
+    [class.text-slate-400]="character().status === 'unknown'"
+    [class.border-slate-500/20]="character().status === 'unknown'"
+  >
+    {{ character().status }}
+  </span>
+</article>
